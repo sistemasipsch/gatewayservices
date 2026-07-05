@@ -1,59 +1,69 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# API Gateway Services
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+API Gateway centralizado desarrollado en Laravel, diseñado para gestionar, proteger y auditar el tráfico hacia los servicios backend de la organización. 
 
-## About Laravel
+Este proyecto actúa como una barrera de seguridad de alto rendimiento, aplicando políticas de "Zero Trust" (Confianza Cero), almacenamiento en caché de respuestas y observabilidad completa sobre las peticiones.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Características Principales
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+* **Arquitectura Limpia:** Construido bajo los principios de Clean Architecture y DDD (Domain-Driven Design), separando claramente las responsabilidades en módulos independientes.
+* **Autenticación Segura:** Exige credenciales obligatorias (`X-Client-ID` y `X-API-Key`) en cada petición. Las API Keys se almacenan de forma segura utilizando hashes criptográficos (SHA-256).
+* **Gestión de Permisos:** Sistema de acceso denegado por defecto. Cada cliente requiere autorización explícita a nivel de endpoint y método HTTP para poder consumir recursos.
+* **Administración por CLI:** Toda la gestión de clientes, generación de credenciales y asignación de permisos se realiza internamente a través de comandos seguros de consola (Artisan).
+* **Caché Inteligente:** Implementa almacenamiento temporal de respuestas para optimizar el rendimiento y evitar la saturación de los sistemas backend.
+* **Auditoría Transparente:** Registra automáticamente cada interacción (cliente, endpoint, tiempo de respuesta, IPs y códigos HTTP) utilizando Middleware Terminable, asegurando que la latencia de red no se vea afectada.
+* **Documentación Dinámica:** Generación automática de especificaciones OpenAPI (Swagger) para facilitar la integración por parte de los consumidores de la API.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## Requisitos Técnicos
 
-## Learning Laravel
+* PHP 8.2+
+* MySQL 8.0+
+* Composer
+* Extensión PDO y OpenSSL activas.
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+## Instalación y Configuración
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+1. Clonar el repositorio.
+2. Instalar dependencias mediante Composer:
+   ```bash
+   composer install
+   ```
+3. Copiar el archivo de entorno:
+   ```bash
+   cp .env.example .env
+   ```
+4. Generar la clave de la aplicación:
+   ```bash
+   php artisan key:generate
+   ```
+5. Configurar la conexión a la base de datos en el `.env`.
+6. Ejecutar las migraciones:
+   ```bash
+   php artisan migrate
+   ```
 
-## Laravel Sponsors
+## Comandos de Administración (CLI)
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+Dado que este Gateway no posee interfaz gráfica por motivos de seguridad, toda la administración se efectúa mediante consola:
 
-### Premium Partners
+**Clientes y Credenciales:**
+* `php artisan cliente:crear {nombre} {identificador}` - Crea un cliente y genera su API Key segura.
+* `php artisan cliente:listar` - Muestra todos los clientes registrados.
+* `php artisan cliente:regenerar-key {identificador}` - Rota las credenciales de un cliente.
+* `php artisan cliente:ver {identificador}` - Detalles técnicos del cliente.
+* `php artisan cliente:actualizar {identificador}` - Actualiza el estado (activo/inactivo) o nombre.
+* `php artisan cliente:eliminar {identificador}` - Borra un cliente del Gateway.
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+**Permisos y Accesos:**
+* `php artisan cliente:otorgar-permiso {identificador} {endpoint} {metodo}` - Da acceso a una ruta específica.
+* `php artisan cliente:revocar-permiso {identificador} {endpoint} {metodo}` - Elimina un acceso.
+* `php artisan cliente:listar-permisos {identificador}` - Revisa el mapa de permisos de un cliente.
 
-## Contributing
+## Documentación de la API
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+Una vez el servidor esté en ejecución, la documentación OpenAPI interactiva para los clientes consumidores está disponible en la ruta:
+`/api/docs`
 
-## Code of Conduct
+## Licencia
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
-
-## Security Vulnerabilities
-
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
-
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+Este proyecto es software privativo y confidencial de la organización. Queda estrictamente prohibida su distribución sin autorización expresa.
