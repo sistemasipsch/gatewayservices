@@ -1,0 +1,1 @@
+Este proyecto es un API Gateway desarrollado en Laravel cuya responsabilidad es centralizar la comunicación entre los clientes y la API Java (KubApp). Su propósito es reducir la carga sobre el servidor Java mediante caché, centralizar autenticación, registro de eventos, control de acceso y futuras integraciones, sin implementar lógica de negocio.

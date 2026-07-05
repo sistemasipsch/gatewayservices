@@ -1,0 +1,305 @@
+{
+    "openapi": "3.0.0",
+    "info": {
+        "title": "API Gateway KubApp Services",
+        "description": "API Gateway en Laravel 12 para centralizar la comunicación entre clientes y la API Java (KubApp), manejando autenticación, caché, auditoría y control de acceso.",
+        "contact": {
+            "email": "soporte@example.com"
+        },
+        "version": "1.0.0"
+    },
+    "servers": [
+        {
+            "url": "http://localhost:8000/api",
+            "description": "Servidor Local Gateway"
+        }
+    ],
+    "paths": {
+        "/articulos/buscar": {
+            "get": {
+                "tags": [
+                    "Articulos"
+                ],
+                "summary": "Buscar artículos de inventario en KubApp",
+                "description": "Obtiene una lista de artículos (ej. computador, mesa, silla) utilizando su nombre, código de activo o IMC. Se implementa caché interno.",
+                "operationId": "e3a5fbd9a7bbf79052a8b780cb7e856c",
+                "parameters": [
+                    {
+                        "name": "termino",
+                        "in": "query",
+                        "description": "Término de búsqueda (puede ser código del activo, IMC o nombre del artículo).",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Búsqueda exitosa.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "type": "object",
+                                        "additionalProperties": true
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Parámetros inválidos."
+                    },
+                    "401": {
+                        "description": "Autenticación fallida."
+                    },
+                    "500": {
+                        "description": "Error interno."
+                    }
+                },
+                "security": [
+                    {
+                        "ApiKeyAuth": []
+                    },
+                    {
+                        "ClientIdAuth": []
+                    }
+                ]
+            }
+        },
+        "/salud": {
+            "get": {
+                "tags": [
+                    "Salud"
+                ],
+                "summary": "Obtener estado de salud del Gateway",
+                "description": "Retorna el estado operativo del API Gateway.",
+                "operationId": "e0492d01e353921f9d8021cfe09a1ae1",
+                "responses": {
+                    "200": {
+                        "description": "Gateway operativo",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "estado": {
+                                            "type": "boolean",
+                                            "example": true
+                                        },
+                                        "mensaje": {
+                                            "type": "string",
+                                            "example": "Gateway operativo"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/beneficiarios/buscar-nombre": {
+            "get": {
+                "tags": [
+                    "Beneficiarios"
+                ],
+                "summary": "Buscar beneficiarios/pacientes en KubApp",
+                "description": "Obtiene una lista de beneficiarios (pacientes) de KubApp utilizando su nombre. Se implementa caché interno.",
+                "operationId": "fb902c31444279aba818fce07ecf432b",
+                "parameters": [
+                    {
+                        "name": "nombre",
+                        "in": "query",
+                        "description": "Nombre o término de búsqueda del beneficiario/paciente.",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Búsqueda exitosa.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "type": "object",
+                                        "additionalProperties": true
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Parámetros inválidos."
+                    },
+                    "401": {
+                        "description": "Autenticación fallida."
+                    },
+                    "500": {
+                        "description": "Error interno."
+                    }
+                },
+                "security": [
+                    {
+                        "ApiKeyAuth": []
+                    },
+                    {
+                        "ClientIdAuth": []
+                    }
+                ]
+            }
+        },
+        "/terceros/buscar": {
+            "get": {
+                "tags": [
+                    "Terceros"
+                ],
+                "summary": "Buscar terceros (usuarios/personas) en KubApp",
+                "description": "Obtiene una lista de terceros desde KubApp utilizando su nombre. Esta ruta implementa caché interno para optimizar el rendimiento y reducir la carga en el servidor de producción.",
+                "operationId": "bcc933dbe7bae2e5328a06db624944ff",
+                "parameters": [
+                    {
+                        "name": "nombre",
+                        "in": "query",
+                        "description": "Nombre o término de búsqueda de la persona o tercero.",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Búsqueda exitosa. Retorna la lista de terceros (puede ser un arreglo vacío si no hay coincidencias).",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "type": "object",
+                                        "additionalProperties": true
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Parámetros inválidos (ej. falta el parámetro 'nombre')."
+                    },
+                    "401": {
+                        "description": "Autenticación fallida o credenciales inválidas."
+                    },
+                    "500": {
+                        "description": "Error interno o error de comunicación con KubApp."
+                    }
+                },
+                "security": [
+                    {
+                        "ApiKeyAuth": []
+                    },
+                    {
+                        "ClientIdAuth": []
+                    }
+                ]
+            }
+        },
+        "/usuarios/buscar": {
+            "get": {
+                "tags": [
+                    "Usuarios"
+                ],
+                "summary": "Buscar usuarios con acceso a la plataforma KubApp",
+                "description": "Obtiene una lista de usuarios de KubApp utilizando su nombre. Se implementa caché interno.",
+                "operationId": "6aaa896fcae02a274ad4a45c9e221144",
+                "parameters": [
+                    {
+                        "name": "nombre",
+                        "in": "query",
+                        "description": "Nombre o término de búsqueda del usuario.",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Búsqueda exitosa.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "type": "object",
+                                        "additionalProperties": true
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Parámetros inválidos."
+                    },
+                    "401": {
+                        "description": "Autenticación fallida."
+                    },
+                    "500": {
+                        "description": "Error interno."
+                    }
+                },
+                "security": [
+                    {
+                        "ApiKeyAuth": []
+                    },
+                    {
+                        "ClientIdAuth": []
+                    }
+                ]
+            }
+        }
+    },
+    "components": {
+        "securitySchemes": {
+            "ApiKeyAuth": {
+                "type": "apiKey",
+                "description": "API Key asignada al cliente para autenticación",
+                "name": "X-API-Key",
+                "in": "header"
+            },
+            "ClientIdAuth": {
+                "type": "apiKey",
+                "description": "Identificador único del sistema consumidor (Client ID)",
+                "name": "X-Client-ID",
+                "in": "header"
+            }
+        }
+    },
+    "tags": [
+        {
+            "name": "Articulos",
+            "description": "Articulos"
+        },
+        {
+            "name": "Salud",
+            "description": "Salud"
+        },
+        {
+            "name": "Beneficiarios",
+            "description": "Beneficiarios"
+        },
+        {
+            "name": "Terceros",
+            "description": "Terceros"
+        },
+        {
+            "name": "Usuarios",
+            "description": "Usuarios"
+        }
+    ]
+}
