@@ -88,7 +88,40 @@ php artisan cliente:eliminar {identificador}
 
 ---
 
+## Gestión de Permisos
+
+Por defecto, los clientes creados **no tienen acceso a ningún endpoint**. Es necesario otorgarles permisos explícitos.
+
+### 7. Otorgar Permiso
+Permite a un cliente acceder a un endpoint específico.
+
+**Comando:**
+```bash
+php artisan cliente:otorgar-permiso {identificador} {endpoint} {metodo?}
+```
+* **`endpoint`**: La ruta sin barra inicial (ej. `api/terceros/buscar`). Puedes usar `*` para otorgar acceso a cualquier ruta.
+* **`metodo`**: El método HTTP (`GET`, `POST`, etc.). Por defecto es `GET`. Puedes usar `*` para todos los métodos.
+
+### 8. Revocar Permiso
+Elimina un permiso asignado previamente a un cliente.
+
+**Comando:**
+```bash
+php artisan cliente:revocar-permiso {identificador} {endpoint} {metodo?}
+```
+
+### 9. Listar Permisos
+Muestra todos los endpoints a los que un cliente tiene acceso autorizado.
+
+**Comando:**
+```bash
+php artisan cliente:listar-permisos {identificador}
+```
+
+---
+
 ## Consideraciones de Arquitectura
 * Todos estos comandos interactúan exclusivamente con la capa de **Casos de Uso** (Aplicación), respetando la Clean Architecture del proyecto.
 * Ninguna API Key viaja ni se expone mediante los logs de la consola.
 * Los comandos no alteran los endpoints expuestos del Gateway documentados en Swagger. Swagger se reserva **únicamente** para los endpoints HTTP orientados al exterior.
+* El acceso a los recursos está denegado por defecto. El middleware `auth.permisos` validará en cada petición si el cliente posee el permiso en la base de datos (tabla `permisos_clientes_api`).

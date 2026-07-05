@@ -10,7 +10,7 @@ use Illuminate\Support\Facades\Route;
 Route::middleware(['auditoria'])->group(function () {
     Route::get('/salud', [SaludController::class, 'obtenerEstado']);
 
-    Route::middleware('auth.apikey')->group(function () {
+    Route::middleware(['auth.apikey', 'auth.permisos'])->group(function () {
         Route::get('/terceros/buscar', [TercerosController::class, 'buscar']);
         Route::get('/usuarios/buscar', [UsuariosController::class, 'buscar']);
         Route::get('/beneficiarios/buscar-nombre', [BeneficiariosController::class, 'buscar']);

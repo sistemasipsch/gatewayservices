@@ -14,6 +14,7 @@ return Application::configure(basePath: dirname(__DIR__))
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->alias([
             'auth.apikey' => \App\Modulos\Autenticacion\Presentacion\Middleware\ValidarApiKeyMiddleware::class,
+            'auth.permisos' => \App\Modulos\Autenticacion\Presentacion\Middleware\ValidarPermisosMiddleware::class,
             'auditoria' => \App\Modulos\Auditoria\Presentacion\Middleware\AuditoriaMiddleware::class,
         ]);
     })
