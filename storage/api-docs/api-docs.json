@@ -101,6 +101,57 @@
                 }
             }
         },
+        "/ingresos/{ingreso}/detalles": {
+            "get": {
+                "tags": [
+                    "Ingresos"
+                ],
+                "summary": "Consultar detalle de un ingreso en KubApp",
+                "description": "Obtiene los detalles de un ingreso desde el servicio externo utilizando su ID.",
+                "operationId": "ade68570bb2a0ddc443299a4a8f40228",
+                "parameters": [
+                    {
+                        "name": "ingreso",
+                        "in": "path",
+                        "description": "ID entero del ingreso.",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Consulta exitosa.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": true
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Parámetros inválidos."
+                    },
+                    "401": {
+                        "description": "Autenticación fallida."
+                    },
+                    "500": {
+                        "description": "Error interno o del servicio externo."
+                    }
+                },
+                "security": [
+                    {
+                        "ApiKeyAuth": []
+                    },
+                    {
+                        "ClientIdAuth": []
+                    }
+                ]
+            }
+        },
         "/beneficiarios/buscar-nombre": {
             "get": {
                 "tags": [
@@ -288,6 +339,10 @@
         {
             "name": "Salud",
             "description": "Salud"
+        },
+        {
+            "name": "Ingresos",
+            "description": "Ingresos"
         },
         {
             "name": "Beneficiarios",
