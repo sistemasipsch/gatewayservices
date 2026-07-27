@@ -125,3 +125,5 @@ php artisan cliente:listar-permisos {identificador}
 * Ninguna API Key viaja ni se expone mediante los logs de la consola.
 * Los comandos no alteran los endpoints expuestos del Gateway documentados en Swagger. Swagger se reserva **únicamente** para los endpoints HTTP orientados al exterior.
 * El acceso a los recursos está denegado por defecto. El middleware `auth.permisos` validará en cada petición si el cliente posee el permiso en la base de datos (tabla `permisos_clientes_api`).
+
+

@@ -40,7 +40,10 @@ class PermisoRepository implements PermisoRepositoryInterface
         // En una arquitectura real con comodines (ej. /*), la validación de endpoints puede ser más compleja,
         // pero aquí validaremos el string exacto o un asterisco '*' que represente permiso total para ese método.
         return PermisoClienteApi::where('cliente_api_id', $clienteId)
-            ->where('metodo', strtoupper($metodo))
+            ->where(function ($query) use ($metodo) {
+                $query->where('metodo', strtoupper($metodo))
+                      ->orWhere('metodo', '*');
+            })
             ->where(function ($query) use ($endpoint) {
                 $query->where('endpoint', $endpoint)
                       ->orWhere('endpoint', '*');

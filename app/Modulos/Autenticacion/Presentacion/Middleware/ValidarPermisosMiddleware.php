@@ -32,11 +32,17 @@ class ValidarPermisosMiddleware
             ], 401);
         }
 
-        // Se elimina la barra inicial del path si existe, para que coincida con el formato "api/..." guardado
-        $endpoint = ltrim($request->path(), '/');
+        // Se elimina la barra inicial del path si existe
+        $endpointPath = ltrim($request->path(), '/');
+        $endpointRoute = $request->route() ? ltrim($request->route()->uri(), '/') : $endpointPath;
         $metodo = $request->method();
 
-        if (!$this->permisoRepositorio->tienePermiso($cliente->id, $endpoint, $metodo)) {
+        $tienePermiso = $this->permisoRepositorio->tienePermiso($cliente->id, $endpointPath, $metodo);
+        if (!$tienePermiso && $endpointPath !== $endpointRoute) {
+            $tienePermiso = $this->permisoRepositorio->tienePermiso($cliente->id, $endpointRoute, $metodo);
+        }
+
+        if (!$tienePermiso) {
             return response()->json([
                 'error' => [
                     'codigo' => 'FORBIDDEN',
