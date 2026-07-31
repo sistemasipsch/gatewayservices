@@ -70,4 +70,21 @@ class ClienteKubApp
 
         return $response->json() ?? [];
     }
+
+    /**
+     * @throws Exception
+     */
+    public function buscarBeneficiarioPorCedula(string $cedula): array
+    {
+        $url = rtrim($this->baseUrl, '/') . '/beneficiarios/buscar/' . urlencode($cedula);
+
+        $response = Http::timeout($this->timeout)->get($url);
+
+        if ($response->failed()) {
+            throw new Exception("Error al buscar beneficiario por cédula en KubApp (Código HTTP: {$response->status()})");
+        }
+
+        return $response->json() ?? [];
+    }
 }
+

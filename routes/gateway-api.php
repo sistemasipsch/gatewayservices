@@ -15,7 +15,9 @@ Route::middleware(['auditoria'])->group(function () {
         Route::get('/terceros/buscar', [TercerosController::class, 'buscar']);
         Route::get('/usuarios/buscar', [UsuariosController::class, 'buscar']);
         Route::get('/beneficiarios/buscar-nombre', [BeneficiariosController::class, 'buscar']);
+        Route::get('/beneficiarios/buscar/{cedula}', [BeneficiariosController::class, 'buscarPorCedula']);
         Route::get('/articulos/buscar', [ArticulosController::class, 'buscar']);
+
 
         Route::get('/ingresos/{ingreso}/detalles', [IngresosController::class, 'consultarDetalle']);
     });
