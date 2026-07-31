@@ -11,8 +11,12 @@ use OpenApi\Attributes as OA;
     contact: new OA\Contact(email: "soporte@example.com")
 )]
 #[OA\Server(
+    url: "https://gateway.clinicalhouse.co/api",
+    description: "Servidor Producción"
+)]
+#[OA\Server(
     url: "http://localhost:8000/api",
-    description: "Servidor Local Gateway"
+    description: "Servidor Local"
 )]
 #[OA\SecurityScheme(
     securityScheme: "ApiKeyAuth",
